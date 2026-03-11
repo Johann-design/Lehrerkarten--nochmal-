@@ -1,0 +1,24 @@
+[
+  {
+    "id": "mmlawako6odz",
+    "name": "TestSpielerSpieler2",
+    "mode": "hard",
+    "length": 10,
+    "digits": 0,
+    "errors": 3,
+    "time": 5,
+    "won": false,
+    "date": "2026-03-11T00:28:34.056Z"
+  },
+  {
+    "id": "mmlaveqmaxlh",
+    "name": "TestSpieler",
+    "mode": "hard",
+    "length": 10,
+    "digits": 0,
+    "errors": 3,
+    "time": 21,
+    "won": false,
+    "date": "2026-03-11T00:27:52.798Z"
+  }
+]

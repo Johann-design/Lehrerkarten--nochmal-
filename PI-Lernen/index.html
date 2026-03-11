@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>π Trainer – Pi-Nachkommastellen lernen</title>
+    <meta name="description"
+        content="Übe die Nachkommastellen von Pi – drei Schwierigkeiten, acht Längen, vollständig im Browser." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>π</text></svg>" />
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- ══════════════════ START SCREEN ══════════════════ -->
+        <div class="screen active" id="screen-start">
+
+            <!-- Hero -->
+            <div class="glass hero">
+                <div class="hero-pi">π Trainer</div>
+                <h2>Lerne die Nachkommastellen von Pi</h2>
+                <button class="btn-lb-open" id="btn-lb-start">🏆 Leaderboard</button>
+            </div>
+
+            <!-- Difficulty selection -->
+            <div class="glass">
+                <div class="section-title">🎮 Schwierigkeit wählen</div>
+                <div class="diff-grid">
+
+                    <div class="diff-card easy" data-mode="easy" tabindex="0" role="button" aria-pressed="false">
+                        <div class="diff-icon">🟢</div>
+                        <div class="diff-name">Einfach</div>
+                        <div class="diff-desc">
+                            Unendlich viele Versuche.<br />
+                            Bei einem Fehler springst du zur falschen Stelle zurück – sie wird rot markiert.
+                        </div>
+                    </div>
+
+                    <div class="diff-card medium" data-mode="medium" tabindex="0" role="button" aria-pressed="false">
+                        <div class="diff-icon">🟡</div>
+                        <div class="diff-name">Mittel</div>
+                        <div class="diff-desc">
+                            10 Leben.<br />
+                            Bei 0 Leben wird dein Fortschritt angezeigt und das Spiel startet neu.
+                        </div>
+                    </div>
+
+                    <div class="diff-card hard" data-mode="hard" tabindex="0" role="button" aria-pressed="false">
+                        <div class="diff-icon">🔴</div>
+                        <div class="diff-name">Schwer</div>
+                        <div class="diff-desc">
+                            Nur 3 Leben.<br />
+                            Bei Niederlage siehst du, wie weit du gekommen bist und welche Zahl richtig gewesen wäre.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Digit length selection -->
+            <div class="glass">
+                <div class="section-title">🔢 Anzahl der Nachkommastellen</div>
+                <div class="length-grid">
+                    <div class="len-chip" data-len="10" tabindex="0">10</div>
+                    <div class="len-chip" data-len="20" tabindex="0">20</div>
+                    <div class="len-chip" data-len="50" tabindex="0">50</div>
+                    <div class="len-chip" data-len="100" tabindex="0">100</div>
+                    <div class="len-chip" data-len="200" tabindex="0">200</div>
+                    <div class="len-chip" data-len="1000" tabindex="0">1.000</div>
+                    <div class="len-chip" data-len="2000" tabindex="0">2.000</div>
+                    <div class="len-chip" data-len="5000" tabindex="0">5.000</div>
+                </div>
+            </div>
+
+            <button class="btn-start" id="btn-start" disabled>▶ Spiel starten</button>
+
+        </div><!-- /screen-start -->
+
+
+        <!-- ══════════════════ GAME SCREEN ══════════════════ -->
+        <div class="screen" id="screen-game">
+
+            <!-- Header row -->
+            <div class="glass game-header">
+                <div class="game-info">
+                    <span class="badge" id="badge-mode">–</span>
+                    <span class="badge" id="badge-length">–</span>
+                </div>
+                <div class="lives-row" id="lives-row"></div>
+                <button class="btn-quit" id="btn-quit">✕ Abbrechen</button>
+            </div>
+
+            <!-- Progress -->
+            <div class="glass">
+                <div class="progress-wrap">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="progress-label" id="progress-label">0 / ? Stellen</div>
+            </div>
+
+            <!-- Pi digit strip -->
+            <div class="glass pi-display">
+                <div class="pi-label">π = 3,<span id="pi-strip-label">…</span></div>
+                <div class="pi-strip" id="pi-strip" role="region" aria-label="Pi-Stellen Anzeige"></div>
+            </div>
+
+            <!-- Input area -->
+            <div class="glass input-area">
+                <p class="input-hint" id="input-hint">Tippe die nächste Ziffer ein</p>
+
+                <!-- Hidden input for keyboard (desktop) -->
+                <input type="tel" inputmode="numeric" pattern="[0-9]*" id="big-input" class="" maxlength="1"
+                    autocomplete="off" aria-label="Ziffer eingeben" placeholder="?" />
+
+                <!-- Touch numpad (visible on all devices, primary on mobile) -->
+                <div class="numpad" role="group" aria-label="Zahlentastatur">
+                    <button class="numpad-btn" data-digit="7">7</button>
+                    <button class="numpad-btn" data-digit="8">8</button>
+                    <button class="numpad-btn" data-digit="9">9</button>
+                    <button class="numpad-btn" data-digit="4">4</button>
+                    <button class="numpad-btn" data-digit="5">5</button>
+                    <button class="numpad-btn" data-digit="6">6</button>
+                    <button class="numpad-btn" data-digit="1">1</button>
+                    <button class="numpad-btn" data-digit="2">2</button>
+                    <button class="numpad-btn" data-digit="3">3</button>
+                    <button class="numpad-btn" data-digit="0" style="grid-column:span 2">0</button>
+                    <button class="numpad-btn del" id="numpad-del" style="grid-column: span 1">⌫</button>
+                </div>
+            </div>
+
+        </div><!-- /screen-game -->
+
+
+        <!-- ══════════════════ RESULT SCREEN ══════════════════ -->
+        <div class="screen" id="screen-result">
+
+            <div class="glass result-card">
+                <div class="result-icon" id="result-icon">🏆</div>
+                <div class="result-title" id="result-title">Geschafft!</div>
+                <p class="result-sub" id="result-sub"></p>
+
+                <div class="result-stats" id="result-stats"></div>
+
+                <!-- Hard mode: correct digit hint -->
+                <div class="correct-answer hidden" id="correct-answer">
+                    Die richtige Ziffer wäre gewesen: <strong id="correct-digit">?</strong>
+                </div>
+
+                <div class="result-btns">
+                    <button class="btn-restart" id="btn-restart">🔄 Nochmal versuchen</button>
+                    <button class="btn-lb-open" id="btn-lb-result">🏆 Leaderboard</button>
+                    <button class="btn-menu" id="btn-menu">🏠 Hauptmenü</button>
+                </div>
+            </div>
+
+        </div><!-- /screen-result -->
+
+    </div><!-- /app -->
+
+    <!-- ══════════════════ NAME INPUT MODAL ══════════════════ -->
+    <div class="modal-backdrop hidden" id="modal-name">
+        <div class="modal-box glass">
+            <div class="modal-title">🏆 Score eintragen</div>
+            <p class="modal-sub">Wie soll dein Name im Leaderboard erscheinen?</p>
+            <input type="text" id="name-input" class="name-input" maxlength="20" placeholder="Dein Name …"
+                autocomplete="off" spellcheck="false" />
+            <div class="modal-btns">
+                <button class="btn-restart" id="btn-name-submit">✅ Eintragen</button>
+                <button class="btn-menu" id="btn-name-skip">Überspringen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════ LEADERBOARD OVERLAY ══════════════════ -->
+    <div class="modal-backdrop hidden" id="modal-lb">
+        <div class="modal-box lb-box glass">
+            <div class="lb-header">
+                <div class="modal-title">🏆 Leaderboard</div>
+                <div class="lb-filters" id="lb-filters">
+                    <button class="lb-filter-btn active" data-mode="all">Alle</button>
+                    <button class="lb-filter-btn" data-mode="easy">Einfach</button>
+                    <button class="lb-filter-btn" data-mode="medium">Mittel</button>
+                    <button class="lb-filter-btn" data-mode="hard">Schwer</button>
+                </div>
+                <button class="btn-quit" id="btn-lb-close">✕ Schließen</button>
+            </div>
+            <div class="lb-status" id="lb-status">Lade Daten …</div>
+            <div class="lb-scroll">
+                <table class="lb-table" id="lb-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Modus</th>
+                            <th>Stellen</th>
+                            <th>Fehler</th>
+                            <th>Zeit</th>
+                            <th>Datum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="pi_digits.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
